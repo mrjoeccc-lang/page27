@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mello Psychology: 그녀에게 나는 어떤 남자인가?</title>
+    <style>
+        body { background-color: #000; color: #0f0; font-family: 'Courier New', monospace; margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; border: 1px solid #0f0; padding: 20px; box-shadow: 0 0 10px #0f0; }
+        h1, h2 { text-align: center; text-transform: uppercase; text-shadow: 2px 2px #003300; }
+        .btn { display: block; width: 100%; padding: 15px; margin: 10px 0; background: #000; color: #0f0; border: 1px solid #0f0; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .btn:hover { background: #0f0; color: #000; font-weight: bold; }
+        .hidden { display: none; }
+        .result-box { border-top: 2px dashed #0f0; margin-top: 20px; padding-top: 20px; }
+        .highlight { color: #fff; font-weight: bold; background-color: #003300; padding: 2px; }
+        .warning { font-size: 0.8rem; color: #666; text-align: center; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💀 V43.2 MENTAL SCAN</h1>
+    <p style="text-align:center;">TARGET: WOMAN / ANALYSIS: UNFORGETTABLE</p>
+    
+    <div class="ad-container" style="text-align:center; margin: 20px 0;">
+        <script src="https://ads-partners.coupang.com/g.js"></script>
+        <script>
+            new PartnersCoupang.G({"id":934700,"trackingCode":"AF6743075","subId":null,"template":"carousel","width":"100%","height":"140"});
+        </script>
+        <p style="font-size:11px; color:#666;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
+    <div id="start-screen">
+        <h2>그녀는 당신을 기억할까?</h2>
+        <p>당신의 행동 패턴을 분석하여, 그녀의 무의식 속에 당신이 '각인'되었는지 '삭제'되었는지 진단합니다.</p>
+        <button class="btn" onclick="startTest()">진단 시작 (Start)</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+        <h2 id="question-text"></h2>
+        <div id="options"></div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <h2>📊 ANALYSIS REPORT</h2>
+        <div id="result-content"></div>
+        
+        <div class="ad-container" style="text-align:center; margin: 20px 0;">
+            <script src="https://ads-partners.coupang.com/g.js"></script>
+            <script>
+                new PartnersCoupang.G({"id":934700,"trackingCode":"AF6743075","subId":null,"template":"carousel","width":"100%","height":"140"});
+            </script>
+            <p style="font-size:11px; color:#666;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+        
+        <button class="btn" onclick="location.reload()">다시 진단하기</button>
+    </div>
+</div>
+
+<div class="warning">
+    본 테스트는 100% 신뢰할 수 없으며 재미로만 즐겨주세요.<br>
+    Data Source: Dark Mello Logic V43.2
+</div>
+
+<script>
+    const questions = [
+        { q: "그녀와의 마지막 연락은 누가 마무리했나?", a: ["내가 보낸 걸로 끝남", "그녀가 보낸 걸로 끝남", "읽씹/안읽씹 상태"] },
+        { q: "헤어질 때 당신의 태도는?", a: ["울며 매달렸다", "화내며 소리쳤다", "차갑고 단호했다"] },
+        { q: "연애 중 당신은 어떤 남자였나?", a: ["다 맞춰주는 '예스맨'", "내 주관이 뚜렷했던 리더", "감정 기복이 심했던 사람"] },
+        { q: "그녀가 당신에게 준 선물은?", a: ["내가 다 돌려줬다", "그녀가 가져갔다", "아직 내가 가지고 있다"] },
+        { q: "최근 그녀의 SNS 변화는?", a: ["내 흔적을 모두 지움", "슬픈 음악/글귀 업로드", "아무 변화 없음"] },
+        { q: "당신은 그녀에게 얼마나 헌신했나?", a: ["내 생활 없이 올인했다", "적당히 잘해줬다", "받기만 한 것 같다"] },
+        { q: "이별의 원인은?", a: ["성격 차이 및 권태기", "나의 잘못/실수", "상황적인 이유 (군대, 유학 등)"] },
+        { q: "그녀가 평소 좋아했던 당신의 모습은?", a: ["자상하고 섬세한 모습", "일하는 전문적인 모습", "웃기고 유머러스한 모습"] },
+        { q: "지금 당장 그녀에게 연락한다면?", a: ["바로 답장 올 것이다", "차단 당했을 것이다", "읽고 씹을 것이다"] },
+        { q: "당신은 그녀를 다시 잡고 싶은가?", a: ["미치도록 잡고 싶다", "그냥 궁금할 뿐이다", "복수하고 싶다"] }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function startTest() {
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+        showQuestion();
+    }
+
+    function showQuestion() {
+        if (currentQ >= questions.length) {
+            showResult();
+            return;
+        }
+        document.getElementById("question-text").innerText = `Q${currentQ + 1}. ${questions[currentQ].q}`;
+        let opts = document.getElementById("options");
+        opts.innerHTML = "";
+        questions[currentQ].a.forEach((ans, idx) => {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = ans;
+            btn.onclick = () => {
+                if (idx === 2) score += 10; // 나쁜남자/미련 패턴
+                if (idx === 1) score += 5;
+                currentQ++;
+                showQuestion();
+            };
+            opts.appendChild(btn);
+        });
+    }
+
+    function showResult() {
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+        
+        let resultTitle, resultBody;
+        
+        if (score > 70) {
+            resultTitle = "TYPE A: 영원한 미제 사건 (The Unfinished)";
+            resultBody = `
+                <div class="result-box">
+                    <h3>[당신의 현재 상황 진단]</h3>
+                    <p>당신은 그녀에게 <span class="highlight">'자이가르닉 효과(Zeigarnik Effect)'</span>의 표본입니다. 완결되지 않은 감정은 인간의 뇌에 가장 깊게 박힙니다. 그녀는 지금도 무의식적으로 당신을 생각하고 있을 확률이 90% 이상입니다.</p>
+                    <br>
+                    <h3>[상대방의 무의식 분석]</h3>
+                    <p>그녀는 당신을 '나쁜 놈'이라고 욕하면서도, 속으로는 '내가 그때 왜 그랬을까'라는 <span class="highlight">'인지 부조화'</span>를 겪고 있습니다. 미움도 결국은 관심의 일종입니다. 당신의 차가웠던 마지막 모습이 그녀의 승부욕과 아쉬움을 자극했습니다.</p>
+                    <br>
+                    <h3>[필승 공략법]</h3>
+                    <p>절대 먼저 연락하지 마십시오. SNS에 잘 사는 모습(다른 이성 흔적 없이 자기계발 하는 모습)만 간헐적으로 노출하세요. <span class="highlight">'간헐적 강화'</span> 원리에 따라 그녀는 당신의 소식을 궁금해하다 결국 먼저 연락하게 될 것입니다.</p>
+                </div>
+            `;
+        } else if (score > 40) {
+            resultTitle = "TYPE B: 아련한 첫사랑 (The Nostalgia)";
+            resultBody = `
+                <div class="result-box">
+                    <h3>[당신의 현재 상황 진단]</h3>
+                    <p>당신은 그녀에게 '좋은 사람'으로 기억되고 있습니다. 하지만 '다시 만나고 싶은 남자'인지는 확신할 수 없습니다. 치명적인 매력보다는 편안함이 앞서는 상태입니다.</p>
+                    <br>
+                    <h3>[상대방의 무의식 분석]</h3>
+                    <p>그녀는 힘들 때 당신을 떠올립니다. 하지만 그것은 사랑보다는 <span class="highlight">'안전 기지(Secure Base)'</span>를 찾는 본능에 가깝습니다. 당신과의 기억은 아름답게 미화되었지만, 당장의 열정은 부족합니다.</p>
+                    <br>
+                    <h3>[필승 공략법]</h3>
+                    <p>이미지 변신이 필요합니다. 과거의 자상했던 모습과는 정반대의, 조금은 냉소적이고 바쁜 모습을 보여주십시오. <span class="highlight">'예측 불가능성'</span>을 부여해야 그녀의 호기심이 다시 발동합니다.</p>
+                </div>
+            `;
+        } else {
+            resultTitle = "TYPE C: 잊혀진 행인 (The Deleted)";
+            resultBody = `
+                <div class="result-box">
+                    <h3>[당신의 현재 상황 진단]</h3>
+                    <p>냉정하게 말해서, 당신은 현재 그녀의 우선순위에서 완전히 밀려나 있습니다. 너무 많이 맞춰주었거나, 매력을 어필할 타이밍을 놓쳤습니다.</p>
+                    <br>
+                    <h3>[상대방의 무의식 분석]</h3>
+                    <p>그녀에게 당신은 '이미 다 파악된 존재'입니다. <span class="highlight">'쾌락 적응(Hedonic Adaptation)'</span>으로 인해 당신의 호의가 당연한 권리로 인식되었습니다. 긴장감이 전혀 없습니다.</p>
+                    <br>
+                    <h3>[필승 공략법]</h3>
+                    <p>지금 당장은 '침묵'이 답입니다. 연락을 끊고 최소 3개월 이상의 공백기를 가지며 가치를 높이는 <span class="highlight">'리프레이밍(Reframing)'</span> 작업이 선행되어야 합니다. 완전히 달라진 모습으로 나타나지 않는 한 승산은 없습니다.</p>
+                </div>
+            `;
+        }
+        
+        document.getElementById("result-content").innerHTML = `<h3>${resultTitle}</h3>${resultBody}`;
+    }
+</script>
+</body>
+</html>
